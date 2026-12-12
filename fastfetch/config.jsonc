@@ -1,0 +1,96 @@
+{
+  "logo": {
+    "type": "kitty-icat",
+    "source": "/home/fanty/.config/fastfetch/noctismono.jpg",
+    "width": 30,
+    "height": 14,
+    "padding": {
+      "top": 2,
+      "left": 2,
+    },
+  },
+
+  "display": {
+    "key": {
+      "width": 15,
+    },
+    "color": "#cbd5e1",
+    "separator": "~>",
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "{6}",
+      "color": "#e11d48",
+    },
+    "separator",
+    {
+      "type": "os",
+      "key": "OS       ",
+      "keyColor": "#d14f50",
+      "format": "Arch (Btw)",
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel   ",
+      "keyColor": "#d14f50",
+      "format": "{1} {2}",
+    },
+    {
+      "type": "users",
+      "key": "User     ",
+      "keyColor": "#d14f50",
+      "format": "Fanty (Larper)",
+    },
+    "break",
+    {
+      "type": "uptime",
+      "key": "Uptime   ",
+      "keyColor": "#d14f50",
+    },
+    {
+      "type": "board",
+      "key": "Device   ",
+      "keyColor": "#d14f50",
+      "format": "Fanty Nuke Bomb",
+    },
+    {
+      "type": "bios",
+      "key": "Pkgs     ",
+      "keyColor": "#d14f50",
+      "format": "{4}",
+    },
+    {
+      "type": "cpu",
+      "key": "CPU      ",
+      "temp": true,
+      "showPeCoreCount": true,
+      "keyColor": "#d14f50",
+      "format": "{1}",
+    },
+    {
+      "type": "gpu",
+      "key": "GPU      ",
+      "temp": true,
+      "showPeCoreCount": true,
+      "keyColor": "#d14f50",
+      "format": "{2} {4}",
+    },
+    {
+      "type": "memory",
+      "key": "RAM      ",
+      "temp": true,
+      "showPeCoreCount": true,
+      "keyColor": "#d14f50",
+      "format": "{1} / {2} {3}",
+    },
+    "break",
+    {
+      "type": "Disk",
+      "key": "Disk     ",
+      "keyColor": "#d14f50",
+      "format": "{1} / {2} {3} ",
+    },
+  ],
+}
