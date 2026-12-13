@@ -18,4 +18,4 @@ https://github.com/user-attachments/assets/6fac1bf6-94cb-4fc4-97cf-937f96172c2a
 - Wallpaper changer: Quickshell
 
 #### Inspired by 
-- ZeiBytes rice and Kartik317 quickshell config
+- [ZeiBytes](https://github.com/Zeibytes/monochrome-quickshell) rice and [Kartik317](https://github.com/kartik317/Quickshell-configuration) quickshell config
