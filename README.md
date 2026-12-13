@@ -3,6 +3,8 @@
 https://github.com/user-attachments/assets/6fac1bf6-94cb-4fc4-97cf-937f96172c2a
 
 
+### Notice
+- All binds and paths is absolute paths for my pc if you want to use that, please know what you doing and change for you
 
 ### Dependencies
 - Only tested on Arch based distros
@@ -13,6 +15,7 @@ https://github.com/user-attachments/assets/6fac1bf6-94cb-4fc4-97cf-937f96172c2a
 - Code Editor: neovim or zed
 - Shell: fish
 - Larping: fastfetch and cava
+- Wallpaper changer: Quickshell
 
 #### Inspired by 
 - ZeiBytes rice and Kartik317 quickshell config
