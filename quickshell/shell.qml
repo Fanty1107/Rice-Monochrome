@@ -15,8 +15,8 @@ ShellRoot {
     property string activeWindow: "Desktop"
     property string currentLayout: "Tiled"
 
-    property string fontFamily: "JetBrains Mono Nerd Font"
-    property int fontSize: 14
+    property string fontFamily: "Departure Mono Nerd Font"
+    property int fontSize: 15
 
     property color colBg: "#050505"
     property color colFg: "#eeeeee"
@@ -248,12 +248,9 @@ ShellRoot {
                                     ws => ws.id === wsId
                                 ) ?? null
 
-                            // ativo = workspace visivel NESTE monitor
                             readonly property bool isActive:
                                 bar.hyprMonitor?.activeWorkspace?.id === wsId
 
-                            // com persistent = true o workspace sempre existe,
-                            // entao checamos se ele tem janelas
                             readonly property bool hasWindows:
                                 (workspace?.toplevels?.values?.length ?? 0) > 0
 

@@ -57,10 +57,7 @@ PanelWindow {
             "export LC_ALL=C; " +
             "cpu=$(top -bn1 | awk '/Cpu\\(s\\)/ {for(i=1;i<=NF;i++) if($i ~ /^id,?$/) {printf \"%.0f%%\",100-$(i-1); exit}}'); " +
             "ram=$(free -h | awk '/^Mem:/ {print $3 \" / \" $2}'); " +
-            "gpu=; " +
-            "for f in /sys/class/drm/card*/device/gpu_busy_percent; do " +
-            "case \"$f\" in *-*) continue;; esac; " +
-            "if [ -r \"$f\" ]; then gpu=$(cat \"$f\"); break; fi; done; " +
+            "gpu=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -d ' '); " +
             "up=$(awk '{s=int($1); printf \"%dd %02dh %02dm\",s/86400,(s%86400)/3600,(s%3600)/60}' /proc/uptime); " +
             "if [ -n \"$gpu\" ]; then gpu=\"${gpu}%\"; else gpu=\"N/A\"; fi; " +
             "printf '%s\\n%s\\n%s\\n%s\\n' \"${cpu:---}\" \"${ram:---}\" \"$gpu\" \"$up\""

@@ -7,10 +7,8 @@ import Quickshell.Services.SystemTray
 Repeater {
     id: tray
 
-    // janela da barra (PanelWindow)
     property var barWindow: null
 
-    // permite mostrar a bandeja so em um monitor
     property bool active: true
 
     property string fontFamily: "Iosevka Term Nerd Font"
@@ -56,7 +54,6 @@ Repeater {
             }
         }
 
-        // fecha o menu ao clicar fora dele
         HyprlandFocusGrab {
             windows: [popup]
             active: popup.visible
@@ -65,14 +62,12 @@ Repeater {
 
         QsMenuOpener {
             id: opener
-            // raiz do menu, ou o submenu em que o usuario entrou
             menu: popup.current ?? trayItem.modelData.menu
         }
 
         PopupWindow {
             id: popup
 
-            // null = menu principal; senao, a entrada cujo submenu esta aberto
             property var current: null
 
             visible: false

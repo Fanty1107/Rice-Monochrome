@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
 import QtQuick
+import Quickshell.Hyprland
 
 PanelWindow {
     id: root
@@ -11,6 +12,12 @@ PanelWindow {
         function toggle() {
             AppLauncherState.toggle();
         }
+    }
+    function focusScreen() {
+        const name = Hyprland.focusedMonitor?.name
+        const s = Quickshell.screens.find(s => s.name === name)
+        if (s)
+            root.screen = s
     }
 
     WlrLayershell.layer: WlrLayer.Overlay
@@ -95,6 +102,7 @@ PanelWindow {
         target: AppLauncherState
         function onLauncherVisibleChanged() {
             if (AppLauncherState.launcherVisible) {
+                root.focusScreen();
                 searchInput.text = "";
                 root.searchQuery = "";
                 root.selectedIndex = 0;
@@ -104,14 +112,14 @@ PanelWindow {
     }
 
     // ── Accent colours ─────────────────────────────────────────────────────
-    readonly property color accentFill: Qt.rgba(Colors.colBlue.r, Colors.colBlue.g, Colors.colBlue.b, 0.18)
+    readonly property color accentFill: Qt.rgba(Colors.colBlue.r, Colors.colBlue.g, Colors.colBlue.b, 0.28)
     readonly property color accentIcon: Qt.rgba(Colors.colBlue.r, Colors.colBlue.g, Colors.colBlue.b, 0.28)
     readonly property color fgDim: Qt.rgba(Colors.colFg.r, Colors.colFg.g, Colors.colFg.b, 0.65)
 
     // ── Panel geometry ─────────────────────────────────────────────────────
     readonly property int maxVisible: 10
     readonly property int itemH: 42
-    readonly property int panelW: 600
+    readonly property int panelW: 500
     // 12 top-pad + 4 handle + 8 + 44 search + 8 + list + 12 bot-pad
     readonly property int panelH: 88 + Math.min(filteredApps.length, maxVisible) * itemH
 
@@ -146,7 +154,7 @@ PanelWindow {
         topRightRadius: 0
         bottomLeftRadius: 0
         bottomRightRadius: 0
-        border.color: Qt.alpha(Colors.colFg, 0.10)
+        border.color: Qt.alpha(Colors.colFg, 0.60)
         border.width: 2
 
         // Slide up / down
@@ -176,7 +184,7 @@ PanelWindow {
             Rectangle {
                 width: 36
                 height: 4
-                radius: 2
+                radius: 0
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: Qt.rgba(1, 1, 1, 0.22)
             }
@@ -197,8 +205,8 @@ PanelWindow {
                     anchors.fill: parent
                     radius: 0
                     color: "transparent"
-                    border.color: Colors.colBlue
-                    border.width: 1
+                    border.color: Colors.colFg
+                    border.width: 2
                     opacity: searchInput.activeFocus ? 0.55 : 0
                     Behavior on opacity {
                         NumberAnimation {
@@ -299,7 +307,7 @@ PanelWindow {
                     color: Colors.colFg
                     opacity: 0.28
                     font {
-                        pixelSize: 14
+                        pixelSize: 16
                         family: "DepartureMono Nerd Font"
                     }
                 }
@@ -337,8 +345,8 @@ PanelWindow {
                             // Icon bubble
                             Rectangle {
                                 width: 44
-                                height: 44
-                                radius: 9
+                                height: 40
+                                radius: 0
                                 anchors.verticalCenter: parent.verticalCenter
                                 color: appRow.sel ? root.accentIcon : Qt.rgba(1, 1, 1, 0.08)
                                 Behavior on color {
@@ -416,7 +424,7 @@ PanelWindow {
                                                 pixelSize: 9
                                                 family: "DepartureMono Nerd Font"
                                             }
-                                            color: Colors.colBlue
+                                            color: Colors.colFg
                                         }
                                     }
 
